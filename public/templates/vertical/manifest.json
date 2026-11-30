@@ -1,0 +1,391 @@
+{
+  "id": "vertical",
+  "width": 2176,
+  "height": 2960,
+  "dpi": 800,
+  "scales": {
+    "print": 800,
+    "preview": 300
+  },
+  "layers": {
+    "background": {
+      "W": {
+        "file": "background/w.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "U": {
+        "file": "background/u.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "B": {
+        "file": "background/b.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "R": {
+        "file": "background/r.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "G": {
+        "file": "background/g.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Artifact": {
+        "file": "background/artifact.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Land": {
+        "file": "background/land.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Gold": {
+        "file": "background/gold.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      }
+    },
+    "textbox": {
+      "W": {
+        "file": "textbox/w.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "U": {
+        "file": "textbox/u.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "B": {
+        "file": "textbox/b.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "R": {
+        "file": "textbox/r.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "G": {
+        "file": "textbox/g.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "Artifact": {
+        "file": "textbox/artifact.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "Land": {
+        "file": "textbox/land.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      },
+      "Gold": {
+        "file": "textbox/gold.webp",
+        "x": 248,
+        "y": 408,
+        "w": 840,
+        "h": 2008
+      }
+    },
+    "name-and-title-boxes": {
+      "W": {
+        "file": "name-and-title-boxes/w.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "U": {
+        "file": "name-and-title-boxes/u.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "B": {
+        "file": "name-and-title-boxes/b.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "R": {
+        "file": "name-and-title-boxes/r.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "G": {
+        "file": "name-and-title-boxes/g.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "Artifact": {
+        "file": "name-and-title-boxes/artifact.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "Land": {
+        "file": "name-and-title-boxes/land.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      },
+      "Gold": {
+        "file": "name-and-title-boxes/gold.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 2376
+      }
+    },
+    "misc": {
+      "Pinlines": {
+        "file": "misc/pinlines.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "Border": {
+        "file": "misc/border.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "Outline": {
+        "file": "misc/outline.webp",
+        "x": 240,
+        "y": 400,
+        "w": 1696,
+        "h": 2024
+      },
+      "Banner Top": {
+        "file": "misc/banner-top.webp",
+        "x": 136,
+        "y": 368,
+        "w": 224,
+        "h": 584
+      }
+    },
+    "saga": {
+      "Banner": {
+        "file": "saga/banner.webp",
+        "x": 152,
+        "y": 576,
+        "w": 176,
+        "h": 1832
+      },
+      "Stripe": {
+        "file": "saga/stripe.webp",
+        "x": 240,
+        "y": 968,
+        "w": 16,
+        "h": 1304
+      },
+      "Divider": {
+        "file": "saga/divider.webp",
+        "x": 312,
+        "y": 928,
+        "w": 776,
+        "h": 48
+      },
+      "I": {
+        "file": "saga/i.webp",
+        "x": 160,
+        "y": 1024,
+        "w": 176,
+        "h": 208
+      },
+      "II": {
+        "file": "saga/ii.webp",
+        "x": 160,
+        "y": 1360,
+        "w": 176,
+        "h": 200
+      },
+      "III": {
+        "file": "saga/iii.webp",
+        "x": 160,
+        "y": 1688,
+        "w": 176,
+        "h": 200
+      },
+      "IV": {
+        "file": "saga/iv.webp",
+        "x": 160,
+        "y": 2016,
+        "w": 176,
+        "h": 208
+      },
+      "V": {
+        "file": "saga/v.webp",
+        "x": 160,
+        "y": 2232,
+        "w": 176,
+        "h": 200
+      },
+      "VI": {
+        "file": "saga/vi.webp",
+        "x": 160,
+        "y": 2232,
+        "w": 176,
+        "h": 200
+      }
+    },
+    "class": {
+      "Divider": {
+        "file": "class/divider.webp",
+        "x": 1080,
+        "y": 608,
+        "w": 856,
+        "h": 56
+      },
+      "Stage": {
+        "file": "class/stage.webp",
+        "x": 1088,
+        "y": 960,
+        "w": 840,
+        "h": 152
+      }
+    }
+  },
+  "references": {
+    "art-frame-right": {
+      "x": 1087,
+      "y": 405,
+      "w": 842,
+      "h": 2016
+    },
+    "art-frame-left": {
+      "x": 246,
+      "y": 405,
+      "w": 843,
+      "h": 2016
+    },
+    "card-name": {
+      "x": 268,
+      "y": 266,
+      "w": 507,
+      "h": 82,
+      "text": "Card Name"
+    },
+    "mana-cost": {
+      "x": 1359,
+      "y": 257,
+      "w": 573,
+      "h": 82,
+      "text": "Mana Cost"
+    },
+    "typeline": {
+      "x": 266,
+      "y": 2478,
+      "w": 838,
+      "h": 86,
+      "text": "Supertype — Subtype"
+    },
+    "expansion-reference": {
+      "x": 1806,
+      "y": 2462,
+      "w": 120,
+      "h": 112
+    },
+    "saga-description-reference": {
+      "x": 250,
+      "y": 415,
+      "w": 835,
+      "h": 509
+    },
+    "saga-textbox-reference": {
+      "x": 318,
+      "y": 950,
+      "w": 767,
+      "h": 1467
+    },
+    "saga-text": {
+      "x": 360,
+      "y": 1089,
+      "w": 248,
+      "h": 64,
+      "text": "Words"
+    },
+    "class-textbox-reference": {
+      "x": 1090,
+      "y": 638,
+      "w": 835,
+      "h": 1779
+    },
+    "class-reminder-text": {
+      "x": 1113,
+      "y": 434,
+      "w": 778,
+      "h": 146,
+      "text": "(Gain the next level as a sorcery to add its ability.)"
+    },
+    "class-text": {
+      "x": 1112,
+      "y": 674,
+      "w": 751,
+      "h": 63,
+      "text": "Words words words"
+    },
+    "class-stage-cost": {
+      "x": 1121,
+      "y": 1024,
+      "w": 161,
+      "h": 46,
+      "text": "cost:"
+    },
+    "class-stage-level": {
+      "x": 1639,
+      "y": 1015,
+      "w": 269,
+      "h": 58,
+      "text": "Level 2"
+    }
+  }
+}

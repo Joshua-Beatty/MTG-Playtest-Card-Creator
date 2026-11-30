@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+  Development-only page for checking the card renderer against real scans.
+  Not part of the production build. Driven by scripts/render-compare.mjs, or open
+  it directly: /render-test.html?name=Lightning+Bolt&set=m11&dpi=300
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Render test</title>
+    <style>
+      body { margin: 0; background: #444; display: flex; gap: 8px; align-items: flex-start; }
+      canvas, img { height: 100vh; width: auto; }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="/src/render/devHarness.ts"></script>
+  </body>
+</html>

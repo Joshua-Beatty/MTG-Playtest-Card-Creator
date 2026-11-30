@@ -4,18 +4,27 @@ import client from "../../tools/client";
 import { Spinner, Image } from "@chakra-ui/react";
 import "./ArtPicker.css"
 
+/**
+ * Lists other printings of a card. With `artOnly` it lists each distinct
+ * artwork once and shows just the art, for cards drawn with a rendered template.
+ */
+function ArtPicker(props: { cardName: string, card: Card, setNewArt: (newCard: Card) => unknown, setCode: string, artOnly?: boolean }) {
+    const unique = props.artOnly ? "art" : "prints";
 
-function ArtPicker(props: { cardName: string, card: Card, setNewArt: (newCard: Card) => unknown, setCode: string }) {
-
-    const { data, error, isLoading } = useSWR(`/cards/search?include_extras=true&unique=prints&order=released&is=highres&q=${encodeURIComponent(`-layout:art-series ${props.setCode ? `set:${props.setCode}` : ""} !"${props.cardName}"`)}`, async (url) => {
+    const { data, error, isLoading } = useSWR(`/cards/search?include_extras=true&unique=${unique}&order=released&is=highres&q=${encodeURIComponent(`-layout:art-series ${props.setCode ? `set:${props.setCode}` : ""} !"${props.cardName}"`)}`, async (url: string) => {
         if (!props.cardName)
             return null;
         const { data } = await client.get(url);
         return data
     })
 
-
-
+    const front = (card: Card) => props.artOnly
+        ? card?.image_uris?.art_crop || card?.card_faces?.[0]?.image_uris?.art_crop
+        : card?.image_uris?.large || card?.card_faces?.[0]?.image_uris?.large;
+    const showBack = (card: Card) => !props.artOnly && !!card?.card_faces?.[0]?.image_uris;
+    const label = (card: Card) => props.artOnly && card.artist
+        ? `${card.artist} — ${card.set_name} (${card.set.toLocaleUpperCase()})`
+        : `${card.set_name} (${card.set.toLocaleUpperCase()})`;
 
     if (isLoading) {
         return (<Spinner />)
@@ -28,9 +37,9 @@ function ArtPicker(props: { cardName: string, card: Card, setNewArt: (newCard: C
         <div>
             <div style={{ fontSize: "13px", display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "1%" }}>
                 <div style={{ margin: "5px" }} className="cardHolder">
-                    <div style={{ height: "2lh", display: "flex", alignItems: "flex-end" }}>{props.card.set_name} {`(${props.card.set.toLocaleUpperCase()})`}</div>
-                    <Image style={{ border: "solid lime 1px" }} src={props.card?.image_uris?.large || props.card?.card_faces?.[0]?.image_uris?.large} />
-                    {props.card?.card_faces?.[0]?.image_uris ?
+                    <div style={{ height: "2lh", display: "flex", alignItems: "flex-end" }}>{label(props.card)}</div>
+                    <Image style={{ border: "solid lime 1px" }} src={front(props.card)} />
+                    {showBack(props.card) ?
                         <div style={{ height: 0 }}><Image style={{
                             position: "relative",
                             width: "50%",
@@ -42,12 +51,12 @@ function ArtPicker(props: { cardName: string, card: Card, setNewArt: (newCard: C
                 </div>
                 {data?.data?.map((x: Card) => {
                     return (
-                        <div style={{ margin: "5px" }}  className="cardHolder">
-                            <div style={{ height: "2lh", display: "flex", alignItems: "flex-end" }}>{x.set_name} {`(${x.set.toLocaleUpperCase()})`}</div>
-                            <Image style={{ cursor: "pointer" }} src={x?.image_uris?.large || x?.card_faces?.[0]?.image_uris?.large} onClick={() => {
+                        <div style={{ margin: "5px" }} className="cardHolder" key={x.id}>
+                            <div style={{ height: "2lh", display: "flex", alignItems: "flex-end" }}>{label(x)}</div>
+                            <Image style={{ cursor: "pointer" }} src={front(x)} onClick={() => {
                                 props.setNewArt(x);
                             }} />
-                            {x?.card_faces?.[0]?.image_uris ?
+                            {showBack(x) ?
                                 <div style={{ height: 0 }}><Image style={{
                                     position: "relative",
                                     width: "50%",

@@ -1,0 +1,420 @@
+{
+  "id": "adventure",
+  "width": 2176,
+  "height": 2960,
+  "dpi": 800,
+  "scales": {
+    "print": 800,
+    "preview": 300
+  },
+  "layers": {
+    "background": {
+      "W": {
+        "file": "background/w.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "U": {
+        "file": "background/u.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "B": {
+        "file": "background/b.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "R": {
+        "file": "background/r.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "G": {
+        "file": "background/g.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Artifact": {
+        "file": "background/artifact.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Land": {
+        "file": "background/land.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Gold": {
+        "file": "background/gold.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      },
+      "Vehicle": {
+        "file": "background/vehicle.webp",
+        "x": 160,
+        "y": 152,
+        "w": 1856,
+        "h": 2512
+      }
+    },
+    "pinlines": {
+      "W": {
+        "file": "pinlines/w.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "U": {
+        "file": "pinlines/u.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "B": {
+        "file": "pinlines/b.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "R": {
+        "file": "pinlines/r.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "G": {
+        "file": "pinlines/g.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "Artifact and Colorless": {
+        "file": "pinlines/artifact-and-colorless.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "Land": {
+        "file": "pinlines/land.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "Gold": {
+        "file": "pinlines/gold.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      }
+    },
+    "name-and-title-boxes": {
+      "W": {
+        "file": "name-and-title-boxes/w.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "U": {
+        "file": "name-and-title-boxes/u.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "B": {
+        "file": "name-and-title-boxes/b.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "R": {
+        "file": "name-and-title-boxes/r.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "G": {
+        "file": "name-and-title-boxes/g.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "Artifact": {
+        "file": "name-and-title-boxes/artifact.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "Land": {
+        "file": "name-and-title-boxes/land.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      },
+      "Gold": {
+        "file": "name-and-title-boxes/gold.webp",
+        "x": 208,
+        "y": 224,
+        "w": 1760,
+        "h": 1592
+      }
+    },
+    "pt-box": {
+      "W": {
+        "file": "pt-box/w.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "U": {
+        "file": "pt-box/u.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "B": {
+        "file": "pt-box/b.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "R": {
+        "file": "pt-box/r.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "G": {
+        "file": "pt-box/g.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "Artifact": {
+        "file": "pt-box/artifact.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "Land": {
+        "file": "pt-box/land.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "Gold": {
+        "file": "pt-box/gold.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      },
+      "Vehicle": {
+        "file": "pt-box/vehicle.webp",
+        "x": 1616,
+        "y": 2544,
+        "w": 376,
+        "h": 208
+      }
+    },
+    "storybook": {
+      "W": {
+        "file": "storybook/w.webp",
+        "x": 0,
+        "y": 1808,
+        "w": 2176,
+        "h": 976
+      },
+      "U": {
+        "file": "storybook/u.webp",
+        "x": 0,
+        "y": 1808,
+        "w": 2176,
+        "h": 976
+      },
+      "B": {
+        "file": "storybook/b.webp",
+        "x": 0,
+        "y": 1808,
+        "w": 2176,
+        "h": 976
+      },
+      "R": {
+        "file": "storybook/r.webp",
+        "x": 0,
+        "y": 1808,
+        "w": 2176,
+        "h": 976
+      },
+      "G": {
+        "file": "storybook/g.webp",
+        "x": 0,
+        "y": 1808,
+        "w": 2176,
+        "h": 976
+      },
+      "Gold": {
+        "file": "storybook/gold.webp",
+        "x": 0,
+        "y": 1808,
+        "w": 2176,
+        "h": 976
+      }
+    },
+    "misc": {
+      "Border": {
+        "file": "misc/border.webp",
+        "x": 0,
+        "y": 0,
+        "w": 2176,
+        "h": 2960
+      },
+      "Art Frame Outline": {
+        "file": "misc/art-frame-outline.webp",
+        "x": 240,
+        "y": 400,
+        "w": 1696,
+        "h": 1240
+      },
+      "Divider": {
+        "file": "misc/divider.webp",
+        "x": 1168,
+        "y": 2384,
+        "w": 736,
+        "h": 8
+      }
+    }
+  },
+  "references": {
+    "art-frame": {
+      "x": 248,
+      "y": 404,
+      "w": 1679,
+      "h": 1230
+    },
+    "card-name": {
+      "x": 268,
+      "y": 266,
+      "w": 507,
+      "h": 82,
+      "text": "Card Name"
+    },
+    "mana-cost": {
+      "x": 1366,
+      "y": 257,
+      "w": 566,
+      "h": 82,
+      "text": "Mana Cost"
+    },
+    "typeline": {
+      "x": 266,
+      "y": 1693,
+      "w": 838,
+      "h": 86,
+      "text": "Supertype — Subtype"
+    },
+    "card-name-adventure": {
+      "x": 261,
+      "y": 1864,
+      "w": 393,
+      "h": 66,
+      "text": "Card Name"
+    },
+    "typeline-adventure": {
+      "x": 260,
+      "y": 1980,
+      "w": 762,
+      "h": 77,
+      "text": "Sorcery — Adventure"
+    },
+    "mana-cost-adventure": {
+      "x": 863,
+      "y": 1855,
+      "w": 190,
+      "h": 69,
+      "text": "Cost"
+    },
+    "rules-text-creature": {
+      "x": 1146,
+      "y": 1864,
+      "w": 742,
+      "h": 63,
+      "text": "Words words words"
+    },
+    "rules-text-adventure": {
+      "x": 258,
+      "y": 2105,
+      "w": 742,
+      "h": 62,
+      "text": "Words words words"
+    },
+    "power-toughness": {
+      "x": 1719,
+      "y": 2595,
+      "w": 166,
+      "h": 82,
+      "text": "0/0"
+    },
+    "pt-reference": {
+      "x": 1631,
+      "y": 2545,
+      "w": 318,
+      "h": 194
+    },
+    "expansion-reference": {
+      "x": 1812,
+      "y": 1678,
+      "w": 110,
+      "h": 109
+    },
+    "textbox-reference": {
+      "x": 1088,
+      "y": 1831,
+      "w": 861,
+      "h": 819
+    },
+    "textbox-reference-adventure": {
+      "x": 226,
+      "y": 2077,
+      "w": 862,
+      "h": 573
+    }
+  }
+}

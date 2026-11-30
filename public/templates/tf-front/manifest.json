@@ -1,0 +1,285 @@
+{
+  "id": "tf-front",
+  "width": 3264,
+  "height": 4440,
+  "dpi": 1200,
+  "scales": {
+    "print": 800,
+    "preview": 300
+  },
+  "layers": {
+    "pinlines-and-textbox": {
+      "WU": {
+        "file": "pinlines-and-textbox/wu.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "UB": {
+        "file": "pinlines-and-textbox/ub.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "BR": {
+        "file": "pinlines-and-textbox/br.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "RG": {
+        "file": "pinlines-and-textbox/rg.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "GW": {
+        "file": "pinlines-and-textbox/gw.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "WB": {
+        "file": "pinlines-and-textbox/wb.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "BG": {
+        "file": "pinlines-and-textbox/bg.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "GU": {
+        "file": "pinlines-and-textbox/gu.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "UR": {
+        "file": "pinlines-and-textbox/ur.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "RW": {
+        "file": "pinlines-and-textbox/rw.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "W": {
+        "file": "pinlines-and-textbox/w.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "U": {
+        "file": "pinlines-and-textbox/u.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "B": {
+        "file": "pinlines-and-textbox/b.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "R": {
+        "file": "pinlines-and-textbox/r.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "G": {
+        "file": "pinlines-and-textbox/g.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "Artifact": {
+        "file": "pinlines-and-textbox/artifact.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "Colorless": {
+        "file": "pinlines-and-textbox/colorless.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      },
+      "Gold": {
+        "file": "pinlines-and-textbox/gold.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      }
+    },
+    "land-pinlines-and-textbox": {
+      "Land": {
+        "file": "land-pinlines-and-textbox/land.webp",
+        "x": 264,
+        "y": 300,
+        "w": 2760,
+        "h": 3708
+      }
+    },
+    "name-and-title-boxes": {
+      "W": {
+        "file": "name-and-title-boxes/w.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "U": {
+        "file": "name-and-title-boxes/u.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "B": {
+        "file": "name-and-title-boxes/b.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "R": {
+        "file": "name-and-title-boxes/r.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "G": {
+        "file": "name-and-title-boxes/g.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "Artifact": {
+        "file": "name-and-title-boxes/artifact.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "Colorless": {
+        "file": "name-and-title-boxes/colorless.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "Land": {
+        "file": "name-and-title-boxes/land.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      },
+      "Gold": {
+        "file": "name-and-title-boxes/gold.webp",
+        "x": 300,
+        "y": 324,
+        "w": 2664,
+        "h": 2412
+      }
+    },
+    "misc": {
+      "Shadows": {
+        "file": "misc/shadows.webp",
+        "x": 252,
+        "y": 288,
+        "w": 2796,
+        "h": 3744
+      },
+      "Circle": {
+        "file": "misc/circle.webp",
+        "x": 288,
+        "y": 312,
+        "w": 264,
+        "h": 264
+      }
+    },
+    "transform-icon": {
+      "meld": {
+        "file": "transform-icon/meld.webp",
+        "x": 312,
+        "y": 336,
+        "w": 228,
+        "h": 228
+      },
+      "upsidedowndfc": {
+        "file": "transform-icon/upsidedowndfc.webp",
+        "x": 312,
+        "y": 336,
+        "w": 228,
+        "h": 228
+      },
+      "convertdfc": {
+        "file": "transform-icon/convertdfc.webp",
+        "x": 312,
+        "y": 336,
+        "w": 228,
+        "h": 228
+      }
+    }
+  },
+  "references": {
+    "art-frame": {
+      "x": 356,
+      "y": 599,
+      "w": 2552,
+      "h": 1856
+    },
+    "full-art-frame": {
+      "x": 248,
+      "y": 246,
+      "w": 2767,
+      "h": 3763
+    },
+    "textbox-reference": {
+      "x": 347,
+      "y": 2742,
+      "w": 2569,
+      "h": 1244
+    },
+    "pt-reference": {
+      "x": 2469,
+      "y": 3836,
+      "w": 475,
+      "h": 265
+    },
+    "expansion-reference": {
+      "x": 2717,
+      "y": 2514,
+      "w": 182,
+      "h": 176
+    }
+  }
+}
