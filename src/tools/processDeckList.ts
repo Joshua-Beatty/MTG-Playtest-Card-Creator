@@ -1,5 +1,6 @@
 import { Card } from "scryfall-api";
 import client from "./client";
+import { chooseBestPrinting } from "./choosePrinting";
 import { Deck } from "./types";
 import chunk from "lodash/chunk";
 import { v4 } from "uuid";
@@ -40,7 +41,10 @@ async function processDeckList(deckList: string, setErrors: (erros: string[]) =>
             errors.push(`Could not find ${error.name}`)
         }
 
-        for (const card of data.data as Card[]) {
+        // Only cards whose default printing is undesirable cost a request; the shared client queues them.
+        const cards = await Promise.all((data.data as Card[]).map(chooseBestPrinting));
+
+        for (const card of cards) {
             const count = chunk.find((x) => card.name.includes(x.name))?.count || 1;
             Deck.push({
                 card,

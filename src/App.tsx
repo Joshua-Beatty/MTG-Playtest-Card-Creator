@@ -7,7 +7,9 @@ import CardDisplay from './Components/CardDisplay/CardDisplay';
 import { Deck } from './tools/types';
 import { v4 as uuidv4 } from "uuid"
 import processDeckList from './tools/processDeckList';
-import printDeck from './tools/printDeck';
+import printDeck, { type PrintOptions } from './tools/printDeck';
+import { loadPrintOptions, savePrintOptions } from './tools/printSettings';
+import PrintSettings from './Components/PrintSettings/PrintSettings';
 import exampleDecklist from './tools/exampleDecklist';
 const placeholder = `4 Apex Altisaur
 3 Bala Ged Recovery // Bala Ged Sanctuary
@@ -27,6 +29,12 @@ function App() {
   const [loading, setLoading] = useState<boolean>(false);
   const [printing, setPrinting] = useState<boolean>(false);
   const [progress, setProgress] = useState({ p: 0, t: 1 });
+  const [printOptions, setPrintOptions] = useState(loadPrintOptions);
+
+  function changePrintOptions(options: PrintOptions) {
+    setPrintOptions(options);
+    savePrintOptions(options);
+  }
   
   const [matches, setMatches] = useState(
     window.matchMedia("(min-width: 500px)").matches
@@ -134,7 +142,8 @@ function App() {
           />
         </Button>
 
-        <Button marginLeft={"20px"} isDisabled={loading} width="10%" minW="15ch" onClick={() => printDeck((x) => { setLoading(x); setPrinting(x) }, deck, (p, t) => { setProgress({ p, t }); })}>Print</Button>
+        <Button marginLeft={"20px"} isDisabled={loading} width="10%" minW="15ch" onClick={() => printDeck((x) => { setLoading(x); setPrinting(x) }, deck, (p, t) => { setProgress({ p, t }); }, printOptions)}>Print</Button>
+        <PrintSettings options={printOptions} onChange={changePrintOptions} isDisabled={loading} />
         {
           printing && progress.t ? <Progress marginTop="10px" value={progress.p / progress.t * 100} /> : null
         }

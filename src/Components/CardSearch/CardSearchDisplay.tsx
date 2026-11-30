@@ -16,7 +16,8 @@ function CardSearchDisplay(props: CardSearchDisplayProps) {
 
   const [hoverLink, setHoverLink] = useState("");
 
-  const { data, error, isLoading } = useSWR(`/cards/search?include_extras=true&q=${encodeURIComponent("-layout:art-series " + props.searchText)}`, async (url) => {
+  // prefer:notub makes Scryfall show an in-universe printing when one exists, so the preview matches what gets added.
+  const { data, error, isLoading } = useSWR(`/cards/search?include_extras=true&q=${encodeURIComponent("-layout:art-series prefer:notub " + props.searchText)}`, async (url) => {
     if (!props.searchText)
       return null;
 

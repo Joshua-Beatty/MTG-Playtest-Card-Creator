@@ -3,6 +3,7 @@ import { Input } from '@chakra-ui/react'
 import { Card } from 'scryfall-api';
 import debounce from 'lodash/debounce';
 import CardSearchDisplay from './CardSearchDisplay';
+import { chooseBestPrinting } from '../../tools/choosePrinting';
 
 function CardSearch(props: {
     addCardCallback: (card: Card) => void,
@@ -25,7 +26,8 @@ function CardSearch(props: {
     
   function addCardCallback(card: Card){
     console.log(card)
-    props.addCardCallback(card)
+    // Same printing choice as a pasted decklist; resolves to the given card when it is already fine.
+    chooseBestPrinting(card).then(props.addCardCallback)
     setcardSearch("")
     setValue("")
     setEnterClicked(false)
