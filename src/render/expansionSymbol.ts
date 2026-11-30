@@ -1,4 +1,5 @@
 /** Set symbols: Scryfall's monochrome SVG, tinted and outlined by rarity. */
+import client from "../tools/client";
 import type { Box, Ctx } from "./draw";
 
 interface SymbolImage {
@@ -10,9 +11,9 @@ const cache = new Map<string, Promise<SymbolImage | null>>();
 
 async function fetchSymbol(setCode: string): Promise<SymbolImage | null> {
   // The set record names the icon to use; promo and token sets borrow their parent's.
-  const set = await fetch(`https://api.scryfall.com/sets/${encodeURIComponent(setCode.toLowerCase())}`);
-  if (!set.ok) return null;
-  const { icon_svg_uri: iconUrl } = (await set.json()) as { icon_svg_uri?: string };
+  // Through the shared client, so it is rate limited with every other API request.
+  const set = await client.get<{ icon_svg_uri?: string }>(`/sets/${encodeURIComponent(setCode.toLowerCase())}`);
+  const iconUrl = set.data.icon_svg_uri;
   if (!iconUrl) return null;
   const response = await fetch(iconUrl);
   if (!response.ok) return null;

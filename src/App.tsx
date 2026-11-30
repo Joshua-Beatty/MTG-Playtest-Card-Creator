@@ -29,6 +29,7 @@ function App() {
   const [loading, setLoading] = useState<boolean>(false);
   const [printing, setPrinting] = useState<boolean>(false);
   const [progress, setProgress] = useState({ p: 0, t: 1 });
+  const [addProgress, setAddProgress] = useState<{ p: number, t: number } | null>(null);
   const [printOptions, setPrintOptions] = useState(loadPrintOptions);
 
   function changePrintOptions(options: PrintOptions) {
@@ -100,9 +101,9 @@ function App() {
           duration: null,
           isClosable: true,
         })
-    }, setLoading, (newCards: Deck) => {
+    }, (x) => { setLoading(x); if (!x) setAddProgress(null) }, (newCards: Deck) => {
       setDeck([...newCards, ...deck])
-    })
+    }, (p, t) => setAddProgress({ p, t }))
   }
 
   return (
@@ -127,6 +128,9 @@ function App() {
           <Button colorScheme='yellow' isDisabled={loading} width="15%" minW="15ch" onClick={addDecklist}>Add Cards</Button> or <CardSearch isDisabled={loading} addCardCallback={addCardCallback} />
           {loading ? <Spinner /> : null}
         </div>
+        {addProgress && addProgress.t ?
+          <Progress marginBottom="10px" value={addProgress.p / addProgress.t * 100} aria-label="Adding cards" />
+          : null}
         <Button width="20%" minW="15ch" isDisabled={loading} onClick={() => { setDeck([]) }}>Remove All Cards</Button>
 
         <Button as="label" htmlFor="custom-image-input" colorScheme='teal' marginLeft={"20px"} isDisabled={loading} width="20%" minW="20ch" cursor="pointer">

@@ -1,6 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import type { Card } from "scryfall-api";
-import { choosePrinting, comparePrintings, isSameCard, isUniversesBeyond, needsBetterPrinting } from "./choosePrinting";
+import { chooseBestPrintings, choosePrinting, comparePrintings, isSameCard, isUniversesBeyond, needsBetterPrinting } from "./choosePrinting";
+import client from "./client";
+
+vi.mock("./client", () => ({ default: { get: vi.fn(), post: vi.fn() } }));
+// The client's generic method signatures hide the mock helpers, so name them directly.
+const api = client as unknown as { get: Mock; post: Mock };
 
 /** An ordinary printing; each test overrides only what it is about. */
 function printing(overrides: Record<string, unknown> = {}): Card {
@@ -157,5 +162,90 @@ describe("isSameCard", () => {
 
   it("rejects a two-sided reversible printing of a single-faced card", () => {
     expect(isSameCard(beyond(), printing({ card_faces: faces, image_uris: undefined }))).toBe(false);
+  });
+});
+
+describe("chooseBestPrintings", () => {
+  beforeEach(() => {
+    api.get.mockReset();
+    api.post.mockReset();
+  });
+
+  const collection = (...cards: Card[]) => api.post.mockResolvedValue({ data: { data: cards } });
+  const search = (...cards: Card[]) => api.get.mockResolvedValue({ data: { data: cards } });
+
+  it("swaps an ordinary default for a preferred-set printing without searching", async () => {
+    const signet = printing({ id: "frc", set: "frc", name: "Arcane Signet", released_at: "2026-10-02" });
+    collection(printing({ id: "fdc", set: "fdc", name: "Arcane Signet", released_at: "2024-11-15" }));
+    expect((await chooseBestPrintings([signet]))[0].id).toBe("fdc");
+    expect(api.get).not.toHaveBeenCalled();
+    // One request asks for the card in both preferred sets.
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post.mock.calls[0][1]).toEqual({
+      identifiers: [{ name: "Arcane Signet", set: "cmm" }, { name: "Arcane Signet", set: "fdc" }],
+    });
+  });
+
+  it("looks cards up in one batch and keeps their order", async () => {
+    const a = printing({ id: "a", oracle_id: "o-a", name: "A" });
+    const b = printing({ id: "b", oracle_id: "o-b", name: "B" });
+    const c = printing({ id: "c", oracle_id: "o-c", name: "C // D" });
+    collection(printing({ id: "b-cmm", oracle_id: "o-b", name: "B", set: "cmm" }));
+    expect((await chooseBestPrintings([a, b, c])).map((x) => x.id)).toEqual(["a", "b-cmm", "c"]);
+    expect(api.post).toHaveBeenCalledTimes(1);
+    // A double-faced card is asked for by its front face.
+    expect(api.post.mock.calls[0][1].identifiers).toContainEqual({ name: "C", set: "fdc" });
+  });
+
+  it("does not ask about a card that is already from a preferred set", async () => {
+    const card = printing({ id: "cmm", set: "cmm" });
+    expect((await chooseBestPrintings([card]))[0].id).toBe("cmm");
+    expect(api.post).not.toHaveBeenCalled();
+  });
+
+  it("ignores a preferred-set hit for a different card", async () => {
+    collection(printing({ id: "other", oracle_id: "someone-else", set: "fdc" }));
+    expect((await chooseBestPrintings([printing({ id: "mine" })]))[0].id).toBe("mine");
+  });
+
+  it("searches for in-universe printings when a Universes Beyond card has no preferred-set one", async () => {
+    collection();
+    search(printing({ id: "plain", set: "abc" }));
+    expect((await chooseBestPrintings([beyond({ id: "ub" })]))[0].id).toBe("plain");
+    expect(api.get).toHaveBeenCalledTimes(1);
+  });
+
+  it("skips that search when a preferred set already has a plain printing", async () => {
+    collection(printing({ id: "fdc", set: "fdc" }));
+    expect((await chooseBestPrintings([beyond({ id: "ub" })]))[0].id).toBe("fdc");
+    expect(api.get).not.toHaveBeenCalled();
+  });
+
+  it("still searches when the only preferred-set printing is a special treatment", async () => {
+    collection(printing({ id: "cmm-borderless", set: "cmm", border_color: "borderless" }));
+    search(printing({ id: "plain", set: "abc" }));
+    expect((await chooseBestPrintings([beyond({ id: "ub" })]))[0].id).toBe("plain");
+  });
+
+  it("keeps the given printing when every request fails", async () => {
+    api.post.mockRejectedValue(new Error("offline"));
+    api.get.mockRejectedValue(new Error("offline"));
+    expect((await chooseBestPrintings([beyond({ id: "ub" }), printing({ id: "ok" })])).map((x) => x.id)).toEqual(["ub", "ok"]);
+  });
+
+  it("reports how many searches are coming, then each finished request", async () => {
+    collection();
+    search();
+    const onSearchCount = vi.fn();
+    const onRequest = vi.fn();
+    // One plain card, two Universes Beyond cards that each need a search.
+    await chooseBestPrintings(
+      [printing({ id: "a" }), beyond({ id: "b", oracle_id: "o-b" }), beyond({ id: "c", oracle_id: "o-c" })],
+      { onSearchCount, onRequest },
+    );
+    expect(onSearchCount).toHaveBeenCalledTimes(1);
+    expect(onSearchCount).toHaveBeenCalledWith(2);
+    // One batched preferred-set lookup plus the two searches.
+    expect(onRequest).toHaveBeenCalledTimes(3);
   });
 });

@@ -17,7 +17,7 @@ const SPECIAL_TREATMENTS = ["showcase", "extendedart", "inverted", "etched", "fu
  * Sets whose printings are preferred once everything else is equal: Commander Masters and
  * Foundations Commander, which reprint Commander staples in the plain modern frame.
  */
-const PREFERRED_SETS = ["cmm", "fdc"];
+export const PREFERRED_SETS = ["cmm", "fdc"];
 
 /**
  * True for crossover ("Universes Beyond") printings. Scryfall marks every one of them with the
@@ -93,23 +93,86 @@ export function choosePrinting(printings: readonly Card[]): Card | undefined {
   return best;
 }
 
+/** True when a printing has every quality we rank on, so no other printing could beat it. */
+function isIdeal(card: Card): boolean {
+  return qualities(card).every(Boolean);
+}
+
+/** How many name-and-set lookups Scryfall accepts in one collection request. */
+export const COLLECTION_LIMIT = 75;
+
+/** Hooks for showing progress. Each request takes about the same time, so requests are the unit. */
+export interface PrintingProgress {
+  /** Called once, as soon as it is known how many per-card searches will be needed. */
+  onSearchCount?: (count: number) => void;
+  /** Called after each request finishes, whether or not it succeeded: a batched lookup or one card's search. */
+  onRequest?: (kind: "lookup" | "search") => void;
+}
+
 /**
- * Returns the printing to use for a card as first returned by Scryfall. Only asks Scryfall for
- * the other printings when the given one is undesirable, and falls back to the given card when
- * there is nothing better or the request fails (a 404 here just means no in-universe printing).
+ * Fetches each card's printing in the preferred sets, where one exists. Batched through the
+ * collection endpoint, so a whole decklist costs a request or two rather than one per card.
  */
-export async function chooseBestPrinting(card: Card): Promise<Card> {
+async function preferredSetPrintings(cards: readonly Card[], onRequest?: PrintingProgress["onRequest"]): Promise<Card[]> {
+  const identifiers = cards
+    .filter((card) => !!card.oracle_id && !PREFERRED_SETS.includes(card.set))
+    // The collection endpoint matches a double-faced card by its front face's name.
+    .flatMap((card) => PREFERRED_SETS.map((set) => ({ name: card.name.split(" // ")[0], set })));
+  const found: Card[] = [];
+  for (let i = 0; i < identifiers.length; i += COLLECTION_LIMIT) {
+    try {
+      const { data } = await client.post("/cards/collection", { identifiers: identifiers.slice(i, i + COLLECTION_LIMIT) });
+      found.push(...((data?.data ?? []) as Card[]));
+    } catch {
+      // Without these the cards simply keep the printing they would have had anyway.
+    }
+    onRequest?.("lookup");
+  }
+  return found;
+}
+
+/** The newest in-universe printings of one card; empty when it has none or the request fails. */
+async function inUniversePrintings(card: Card): Promise<Card[]> {
   try {
-    if (!needsBetterPrinting(card) || !card.oracle_id) return card;
     // Newest first, so the one page we read holds the most relevant printings even for basic lands.
     const query = `oracleid:${card.oracle_id} not:universesbeyond`;
     const { data } = await client.get(
       `/cards/search?unique=prints&include_extras=true&order=released&dir=desc&q=${encodeURIComponent(query)}`,
     );
-    const others = ((data?.data ?? []) as Card[]).filter((x) => isSameCard(card, x));
-    // The original goes first so it wins any tie.
-    return choosePrinting([card, ...others]) ?? card;
+    return (data?.data ?? []) as Card[];
   } catch {
-    return card;
+    // A 404 here just means the card has no in-universe printing.
+    return [];
   }
+}
+
+/**
+ * Returns the printing to use for each card as first returned by Scryfall, in the same order.
+ * Every card is checked against the preferred sets in one batched request. A card whose given
+ * printing is Universes Beyond is also searched for in-universe printings, unless a preferred
+ * set already supplied one that nothing could beat. A card always falls back to the printing given.
+ */
+export async function chooseBestPrintings(cards: readonly Card[], progress: PrintingProgress = {}): Promise<Card[]> {
+  const preferred = await preferredSetPrintings(cards, progress.onRequest);
+  const candidates = cards.map((card) => (card.oracle_id ? preferred.filter((x) => isSameCard(card, x)) : []));
+  const needsSearch = cards.map(
+    (card, i) => !!card.oracle_id && needsBetterPrinting(card) && !candidates[i].some(isIdeal),
+  );
+  progress.onSearchCount?.(needsSearch.filter(Boolean).length);
+
+  return Promise.all(
+    cards.map(async (card, i) => {
+      if (needsSearch[i]) {
+        candidates[i].push(...(await inUniversePrintings(card)).filter((x) => isSameCard(card, x)));
+        progress.onRequest?.("search");
+      }
+      // The original goes first so it wins any tie.
+      return choosePrinting([card, ...candidates[i]]) ?? card;
+    }),
+  );
+}
+
+/** `chooseBestPrintings` for a single card. */
+export async function chooseBestPrinting(card: Card): Promise<Card> {
+  return (await chooseBestPrintings([card]))[0];
 }
